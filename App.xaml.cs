@@ -118,6 +118,18 @@ public partial class App : Application
             case "show":
                 return "{\"action\":\"show\"}";
 
+            case "--pane":
+            case "pane":
+            {
+                var pane = 0;
+                if (args.Length > 1 && !int.TryParse(args[1], out pane))
+                {
+                    pane = 0;
+                }
+
+                return JsonSerializer.Serialize(new { action = "show", pane = Math.Clamp(pane, 0, 10) });
+            }
+
             case "--collapse":
             case "collapse":
                 return "{\"action\":\"collapse\"}";

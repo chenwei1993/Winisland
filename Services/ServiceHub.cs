@@ -7,6 +7,7 @@ public sealed class ServiceHub : IDisposable
     public SettingsService Settings { get; }
     public StartupService Startup { get; }
     public AudioService Audio { get; }
+    public AudioSpectrumService AudioSpectrum { get; }
     public BrightnessService Brightness { get; }
     public PowerService Power { get; }
     public SystemMonitor Monitor { get; }
@@ -32,6 +33,7 @@ public sealed class ServiceHub : IDisposable
         Settings.Current.StartWithWindows = Startup.IsEnabled();
 
         Audio = new AudioService();
+        AudioSpectrum = new AudioSpectrumService(Audio);
         Brightness = new BrightnessService();
         Power = new PowerService();
         Monitor = new SystemMonitor();
@@ -55,6 +57,7 @@ public sealed class ServiceHub : IDisposable
         Clipboard.Enabled = Settings.Current.RecordClipboard;
 
         Audio.Start();
+        AudioSpectrum.Start();
         Brightness.Start();
         Power.Start();
         Monitor.Start();
@@ -87,6 +90,7 @@ public sealed class ServiceHub : IDisposable
         Monitor.Dispose();
         Power.Dispose();
         Brightness.Dispose();
+        AudioSpectrum.Dispose();
         Audio.Dispose();
     }
 }

@@ -12,7 +12,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Background="#12FFFFFF" CornerRadius="10" Padding="3" HorizontalAlignment="Left">
+        <Border Background="{StaticResource SurfaceMutedBrush}" BorderBrush="{StaticResource StrokeBrush}"
+                BorderThickness="1" CornerRadius="12" Padding="3" HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal">
                 <RadioButton x:Name="TabCountdown" Style="{StaticResource SegmentButton}" Content="倒计时"
                              GroupName="TimerMode" IsChecked="True" Checked="Mode_Changed" />
@@ -26,22 +27,22 @@
         <Grid Grid.Row="1">
             <!-- Countdown -->
             <StackPanel x:Name="CountdownPanel" VerticalAlignment="Center">
-                <Grid Width="192" Height="192" HorizontalAlignment="Center">
+                <Grid Width="168" Height="168" HorizontalAlignment="Center">
                     <ctrl:RingProgress Value="{Binding CountdownProgress}" Thickness="9"
                                        Foreground="{StaticResource AccentBrush}" TrackBrush="#1FFFFFFF" />
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                        <TextBlock Text="{Binding CountdownText}" FontSize="38" FontWeight="SemiBold"
+                        <TextBlock Text="{Binding CountdownText}" FontSize="{DynamicResource FontSize32}" FontWeight="SemiBold"
                                    FontFamily="{StaticResource DisplayFont}" HorizontalAlignment="Center" />
-                        <TextBlock Text="{Binding CountdownLabel}" FontSize="12"
+                        <TextBlock Text="{Binding CountdownLabel}" FontSize="{DynamicResource FontSize12}"
                                    Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Center"
                                    Margin="0,2,0,0" />
-                        <TextBlock Text="{Binding CountdownStatusText}" FontSize="10.5"
+                        <TextBlock Text="{Binding CountdownStatusText}" FontSize="{DynamicResource FontSize10_5}"
                                    Foreground="{StaticResource TextTertiaryBrush}" HorizontalAlignment="Center"
                                    Margin="0,3,0,0" />
                     </StackPanel>
                 </Grid>
 
-                <WrapPanel HorizontalAlignment="Center" Margin="0,12,0,0">
+                <WrapPanel HorizontalAlignment="Center" Margin="0,8,0,0">
                     <Button Content="1 分钟" Style="{StaticResource GhostButton}" Margin="3" Click="Preset1_Click" />
                     <Button Content="3 分钟" Style="{StaticResource GhostButton}" Margin="3" Click="Preset3_Click" />
                     <Button Content="5 分钟" Style="{StaticResource GhostButton}" Margin="3" Click="Preset5_Click" />
@@ -49,7 +50,7 @@
                     <Button Content="25 分钟" Style="{StaticResource GhostButton}" Margin="3" Click="Preset25_Click" />
                 </WrapPanel>
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
                     <Button x:Name="CountdownToggle" Content="{Binding CountdownButtonText}"
                             Style="{StaticResource PrimaryButton}" Width="94" Click="CountdownToggle_Click" />
                     <Button Content="重置" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
@@ -61,9 +62,9 @@
 
             <!-- Stopwatch -->
             <StackPanel x:Name="StopwatchPanel" Visibility="Collapsed" VerticalAlignment="Center">
-                <TextBlock Text="{Binding StopwatchText}" FontSize="58" FontWeight="Light"
+                <TextBlock Text="{Binding StopwatchText}" FontSize="{DynamicResource FontSize58}" FontWeight="Light"
                            FontFamily="{StaticResource DisplayFont}" HorizontalAlignment="Center" />
-                <TextBlock Text="秒表" FontSize="12" Foreground="{StaticResource TextTertiaryBrush}"
+                <TextBlock Text="秒表" FontSize="{DynamicResource FontSize12}" Foreground="{StaticResource TextTertiaryBrush}"
                            HorizontalAlignment="Center" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
                     <Button Content="{Binding StopwatchButtonText}" Style="{StaticResource PrimaryButton}"
@@ -130,7 +131,7 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Title}" FontSize="12.5"
+                                            <TextBlock Text="{Binding Title}" FontSize="{DynamicResource FontSize12_5}"
                                                        FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{Binding ScheduleText}"
                                                        Style="{StaticResource Caption}" Margin="0,2,0,0" />
@@ -155,6 +156,6 @@
 
         <TextBlock Grid.Row="2" Style="{StaticResource HintText}"
                    Text="提示：倒计时和提醒会常驻灵动岛，随时一眼可见。"
-                   HorizontalAlignment="Center" />
+                   HorizontalAlignment="Center" Margin="0,0,0,2" />
     </Grid>
 </UserControl>

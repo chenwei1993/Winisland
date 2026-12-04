@@ -23,8 +23,8 @@ public partial class MainWindow : Window
     private const double IdleHeight = 52;
     private const double CompactWidth = 500;
     private const double CompactHeight = 66;
-    private const double ExpandedWidth = 680;
-    private const double ExpandedHeight = 590;
+    private const double ExpandedWidth = 760;
+    private const double ExpandedHeight = 440;
     private const double DropWidth = 480;
     private const double DropHeight = 140;
     private const double SliverWidth = 140;
@@ -183,7 +183,7 @@ public partial class MainWindow : Window
 
         _edgeTimer.Start();
 
-        Nav.SelectedIndex = Vm.HasMedia ? 0 : 3;
+        Nav.SelectedIndex = 0;
 
         Dispatcher.BeginInvoke(new Action(ShowNextFiredReminder), DispatcherPriority.Background);
 
@@ -282,7 +282,7 @@ public partial class MainWindow : Window
         }
     }
 
-    public void ShowSettings() => Expand(8);
+    public void ShowSettings() => Expand(9);
 
     public void ShowTestNotification()
     {
@@ -394,6 +394,10 @@ public partial class MainWindow : Window
 
             case IslandCommandAction.Show:
                 Expand();
+                if (command.Pane is { } pane)
+                {
+                    SelectPane(pane);
+                }
                 break;
 
             case IslandCommandAction.Collapse:
@@ -407,7 +411,7 @@ public partial class MainWindow : Window
                 _s.Timers.StartCountdown(TimeSpan.FromMinutes(minutes), label);
                 if (_surface == Surface.Expanded)
                 {
-                    SelectPane(1);
+                    SelectPane(2);
                 }
                 else if (_surface == Surface.Sliver)
                 {
@@ -431,7 +435,7 @@ public partial class MainWindow : Window
 
                 if (_surface == Surface.Expanded)
                 {
-                    SelectPane(6);
+                    SelectPane(7);
                 }
                 else
                 {
@@ -696,7 +700,7 @@ public partial class MainWindow : Window
         }
         else if (Nav.SelectedIndex < 0)
         {
-            SelectPane(Vm.HasMedia ? 0 : 3);
+            SelectPane(0);
         }
         else
         {
@@ -2211,9 +2215,11 @@ public partial class MainWindow : Window
         }
     }
 
+    public void NavigateToPane(int index) => SelectPane(index);
+
     private void ShowPane(int index)
     {
-        if (index < 0 || index > 8)
+        if (index < 0 || index > 10)
         {
             return;
         }
@@ -2227,7 +2233,7 @@ public partial class MainWindow : Window
 
         if (_activePaneIndex == index && _activePane is not null)
         {
-            if (index == 7)
+            if (index == 8)
             {
                 Vm.MarkAllRead();
             }
@@ -2247,7 +2253,11 @@ public partial class MainWindow : Window
             Dispatcher.BeginInvoke(new Action(UiFontSize.ApplyAll), DispatcherPriority.ContextIdle);
         }
 
-        if (index == 7)
+        PageChrome.Visibility = index == 0 ? Visibility.Collapsed : Visibility.Visible;
+        PaneTitleText.Text = PaneTitle(index);
+        PaneHost.Margin = index == 0 ? new Thickness(0) : new Thickness(12, 50, 12, 8);
+
+        if (index == 8)
         {
             Vm.MarkAllRead();
         }
@@ -2257,18 +2267,35 @@ public partial class MainWindow : Window
     {
         return index switch
         {
-            0 => new NowPlayingView(),
-            1 => new TimerView(),
-            2 => new CalendarView(),
-            3 => new SystemView(),
-            4 => new UsageView(),
-            5 => new ClipboardView(),
-            6 => new ShelfView(),
-            7 => new AlertsView(),
-            8 => new SettingsView(),
+            0 => new OverviewView(),
+            1 => new NowPlayingView(),
+            2 => new TimerView(),
+            3 => new CalendarView(),
+            4 => new SystemView(),
+            5 => new UsageView(),
+            6 => new ClipboardView(),
+            7 => new ShelfView(),
+            8 => new AlertsView(),
+            9 => new SettingsView(),
+            10 => new LauncherView(),
             _ => null
         };
     }
+
+    private static string PaneTitle(int index) => index switch
+    {
+        1 => "正在播放",
+        2 => "计时与提醒",
+        3 => "日历",
+        4 => "系统与耳机",
+        5 => string.Empty,
+        6 => string.Empty,
+        7 => string.Empty,
+        8 => string.Empty,
+        9 => "设置",
+        10 => "更多控制",
+        _ => "WinIsland"
+    };
 
     private void UnloadActivePane()
     {
@@ -2385,7 +2412,12 @@ public partial class MainWindow : Window
 
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
-        SelectPane(8);
+        SelectPane(9);
+    }
+
+    private void PaneBack_Click(object sender, RoutedEventArgs e)
+    {
+        SelectPane(Nav.SelectedIndex == 10 ? 0 : 10);
     }
 
     private void OnGlobalClick(Native.POINT point)
@@ -2479,7 +2511,7 @@ public partial class MainWindow : Window
         {
             if (_surface == Surface.Expanded)
             {
-                SelectPane(6);
+                SelectPane(7);
             }
             else
             {

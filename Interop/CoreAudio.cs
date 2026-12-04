@@ -192,6 +192,25 @@ internal static class CoreAudio
     }
 
     [ComImport]
+    [Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064")]
+    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    public interface IAudioMeterInformation
+    {
+        [PreserveSig]
+        int GetPeakValue(out float peak);
+
+        [PreserveSig]
+        int GetMeteringChannelCount(out uint channelCount);
+
+        [PreserveSig]
+        int GetChannelsPeakValues(uint channelCount,
+            [Out, MarshalAs(UnmanagedType.LPArray, SizeParamIndex = 0)] float[] peakValues);
+
+        [PreserveSig]
+        int QueryHardwareSupport(out uint hardwareSupportMask);
+    }
+
+    [ComImport]
     [Guid("F8679F50-850A-41CF-9C72-430F290290C8")]
     [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     private interface IPolicyConfig
@@ -259,6 +278,45 @@ internal static class CoreAudio
             }
 
             return (IAudioEndpointVolume)endpoint;
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            if (device is not null)
+            {
+                Marshal.ReleaseComObject(device);
+            }
+
+            if (enumerator is not null)
+            {
+                Marshal.ReleaseComObject(enumerator);
+            }
+        }
+    }
+
+    public static IAudioMeterInformation? CreateAudioMeterInformation()
+    {
+        IMMDeviceEnumerator? enumerator = null;
+        IMMDevice? device = null;
+        object? meter = null;
+        try
+        {
+            enumerator = (IMMDeviceEnumerator)new MMDeviceEnumeratorComObject();
+            if (enumerator.GetDefaultAudioEndpoint(ERender, ERoleMultimedia, out device) != 0 || device is null)
+            {
+                return null;
+            }
+
+            var iid = typeof(IAudioMeterInformation).GUID;
+            if (device.Activate(ref iid, ClsCtxAll, IntPtr.Zero, out meter) != 0 || meter is null)
+            {
+                return null;
+            }
+
+            return (IAudioMeterInformation)meter;
         }
         catch
         {

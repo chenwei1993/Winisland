@@ -38,7 +38,7 @@
                                         Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Top">
                                     <Grid>
                                         <TextBlock x:Name="glyph" Text="{Binding Glyph}"
-                                                   FontFamily="{StaticResource IconFont}" FontSize="15.5"
+                                                   FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize15_5}"
                                                    Foreground="{StaticResource AccentBrush}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         <Image Source="{Binding Icon}" Stretch="UniformToFill">
@@ -49,12 +49,12 @@
                                     </Grid>
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="10,0,6,0">
-                                    <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
+                                    <TextBlock Text="{Binding Title}" FontSize="{DynamicResource FontSize13}" FontWeight="SemiBold"
                                                TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Text="{Binding Message}" FontSize="11"
+                                    <TextBlock Text="{Binding Message}" FontSize="{DynamicResource FontSize11}"
                                                Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"
                                                MaxHeight="32" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
-                                    <TextBlock Text="{Binding MetaText}" FontSize="10"
+                                    <TextBlock Text="{Binding MetaText}" FontSize="{DynamicResource FontSize10}"
                                                Foreground="{StaticResource TextTertiaryBrush}" Margin="0,3,0,0" />
                                 </StackPanel>
                                 <Button Grid.Column="2" Style="{StaticResource SmallIconButton}" Content="&#xE711;"
@@ -63,23 +63,23 @@
                         </Border>
                         <DataTemplate.Triggers>
                             <DataTrigger Binding="{Binding Kind}" Value="success">
-                                <Setter TargetName="icon" Property="Background" Value="#1A30D158" />
+                                <Setter TargetName="icon" Property="Background" Value="#1A2BE0A0" />
                                 <Setter TargetName="glyph" Property="Foreground" Value="{StaticResource GreenBrush}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Kind}" Value="warning">
-                                <Setter TargetName="icon" Property="Background" Value="#1AFF9F0A" />
+                                <Setter TargetName="icon" Property="Background" Value="#1AF6B26B" />
                                 <Setter TargetName="glyph" Property="Foreground" Value="{StaticResource OrangeBrush}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Kind}" Value="error">
-                                <Setter TargetName="icon" Property="Background" Value="#1AFF453A" />
+                                <Setter TargetName="icon" Property="Background" Value="#1AFF765F" />
                                 <Setter TargetName="glyph" Property="Foreground" Value="{StaticResource RedBrush}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Kind}" Value="timer">
-                                <Setter TargetName="icon" Property="Background" Value="#1AB06CFF" />
+                                <Setter TargetName="icon" Property="Background" Value="#1A9E8CFF" />
                                 <Setter TargetName="glyph" Property="Foreground" Value="{StaticResource PurpleBrush}" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Kind}" Value="reminder">
-                                <Setter TargetName="icon" Property="Background" Value="#1AFF9F0A" />
+                                <Setter TargetName="icon" Property="Background" Value="#1AF6B26B" />
                                 <Setter TargetName="glyph" Property="Foreground" Value="{StaticResource OrangeBrush}" />
                             </DataTrigger>
                         </DataTemplate.Triggers>
@@ -92,15 +92,15 @@
                     Visibility="{Binding HasAlerts, Converter={StaticResource InverseBoolToVis}}">
             <Border Width="70" Height="70" CornerRadius="20" Background="{StaticResource IconTileBrush}"
                     HorizontalAlignment="Center">
-                <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource IconFont}" FontSize="29"
+                <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize29}"
                            Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center"
                            VerticalAlignment="Center" />
             </Border>
-            <TextBlock Text="暂无通知" FontSize="15.5" FontWeight="SemiBold"
+            <TextBlock Text="暂无通知" FontSize="{DynamicResource FontSize15_5}" FontWeight="SemiBold"
                        FontFamily="{StaticResource DisplayFont}" HorizontalAlignment="Center" Margin="0,14,0,4" />
-            <TextBlock Text="任何程序都可以把消息推送到灵动岛" FontSize="12"
+            <TextBlock Text="任何程序都可以把消息推送到灵动岛" FontSize="{DynamicResource FontSize12}"
                        Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Center" />
-            <TextBlock Text="命令行：WinIsland.exe --notify &quot;标题&quot; &quot;内容&quot;" FontSize="10.5"
+            <TextBlock Text="命令行：WinIsland.exe --notify &quot;标题&quot; &quot;内容&quot;" FontSize="{DynamicResource FontSize10_5}"
                        Foreground="{StaticResource TextTertiaryBrush}" HorizontalAlignment="Center"
                        Margin="0,6,0,0" />
         </StackPanel>

@@ -6,11 +6,11 @@
              mc:Ignorable="d" d:DesignWidth="440" d:DesignHeight="448">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="0,0,4,0">
-            <TextBlock Text="通用" Style="{StaticResource PaneTitle}" FontSize="14.5" Margin="2,0,0,7" />
+            <TextBlock Text="通用" Style="{StaticResource PaneTitle}" FontSize="{DynamicResource FontSize14_5}" Margin="2,0,0,7" />
 
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <StackPanel>
-                    <TextBlock Text="字体大小" FontSize="13" />
+                    <TextBlock Text="字体大小" FontSize="{DynamicResource FontSize13}" />
                     <TextBlock Text="调整岛上与展开面板的文字大小，立即生效"
                                Style="{StaticResource Caption}" Margin="0,2,0,0"
                                TextWrapping="Wrap" MaxWidth="300" HorizontalAlignment="Left" />
@@ -28,7 +28,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="开机自启" FontSize="13" />
+                        <TextBlock Text="开机自启" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="登录 Windows 后自动启动灵动岛" Style="{StaticResource Caption}" Margin="0,2,0,0" />
                     </StackPanel>
                     <CheckBox Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -39,7 +39,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="始终置顶" FontSize="13" />
+                        <TextBlock Text="始终置顶" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="让灵动岛悬浮在所有窗口之上" Style="{StaticResource Caption}" Margin="0,2,0,0" />
                     </StackPanel>
                     <CheckBox Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -50,7 +50,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="全屏时自动隐藏" FontSize="13" />
+                        <TextBlock Text="全屏时自动隐藏" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="看视频或玩游戏时暂时收起" Style="{StaticResource Caption}" Margin="0,2,0,0" />
                     </StackPanel>
                     <CheckBox Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -61,7 +61,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="通知音效" FontSize="13" />
+                        <TextBlock Text="通知音效" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="收到通知时播放系统提示音" Style="{StaticResource Caption}" Margin="0,2,0,0" />
                     </StackPanel>
                     <CheckBox Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -72,7 +72,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="系统通知" FontSize="13" />
+                        <TextBlock Text="系统通知" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="把微信等应用的通知中心消息显示到岛上" Style="{StaticResource Caption}" Margin="0,2,0,0" />
                     </StackPanel>
                     <CheckBox Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -83,7 +83,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="贴边自动隐藏" FontSize="13" />
+                        <TextBlock Text="贴边自动隐藏" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="平时收起为顶部细线，鼠标移到顶部中央或出现事件时显示" Style="{StaticResource Caption}"
                                    Margin="0,2,0,0" TextWrapping="Wrap" MaxWidth="280" HorizontalAlignment="Left" />
                     </StackPanel>
@@ -95,7 +95,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="窗口避让" FontSize="13" />
+                        <TextBlock Text="窗口避让" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="平时保持显示；岛下方有应用窗口时自动收成顶部细线，回到桌面再展开"
                                    Style="{StaticResource Caption}" Margin="0,2,0,0"
                                    TextWrapping="Wrap" MaxWidth="280" HorizontalAlignment="Left" />
@@ -108,7 +108,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="切换应用时提醒" FontSize="13" />
+                        <TextBlock Text="切换应用时提醒" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="关闭后只在应用首次打开时显示，切换已运行的应用不再弹出"
                                    Style="{StaticResource Caption}" Margin="0,2,0,0"
                                    TextWrapping="Wrap" MaxWidth="280" HorizontalAlignment="Left" />
@@ -118,12 +118,12 @@
                 </Grid>
             </Border>
 
-            <TextBlock Text="耳机" Style="{StaticResource PaneTitle}" FontSize="14.5" Margin="2,12,0,7" />
+            <TextBlock Text="耳机" Style="{StaticResource PaneTitle}" FontSize="{DynamicResource FontSize14_5}" Margin="2,12,0,7" />
 
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="自动连接首选耳机" FontSize="13" />
+                        <TextBlock Text="自动连接首选耳机" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="启动时连接已配对的首选耳机；首次配对仍需在 Windows 蓝牙设置中完成"
                                    Style="{StaticResource Caption}" Margin="0,2,0,0"
                                    TextWrapping="Wrap" MaxWidth="280" HorizontalAlignment="Left" />
@@ -133,12 +133,12 @@
                 </Grid>
             </Border>
 
-            <TextBlock Text="AI 用量" Style="{StaticResource PaneTitle}" FontSize="14.5" Margin="2,12,0,7" />
+            <TextBlock Text="AI 用量" Style="{StaticResource PaneTitle}" FontSize="{DynamicResource FontSize14_5}" Margin="2,12,0,7" />
 
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="用量监控" FontSize="13" />
+                        <TextBlock Text="用量监控" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="DeepSeek 余额、OpenCode Go 额度、API Key、阈值与岛上显示"
                                    Style="{StaticResource Caption}" Margin="0,2,0,0"
                                    TextWrapping="Wrap" MaxWidth="280" HorizontalAlignment="Left" />
@@ -148,11 +148,11 @@
                 </Grid>
             </Border>
 
-            <TextBlock Text="剪贴板" Style="{StaticResource PaneTitle}" FontSize="14.5" Margin="2,12,0,7" />
+            <TextBlock Text="剪贴板" Style="{StaticResource PaneTitle}" FontSize="{DynamicResource FontSize14_5}" Margin="2,12,0,7" />
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="记录剪贴板" FontSize="13" />
+                        <TextBlock Text="记录剪贴板" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="复制的内容会出现在剪贴板面板中" Style="{StaticResource Caption}" Margin="0,2,0,0" />
                     </StackPanel>
                     <CheckBox Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -160,23 +160,23 @@
                 </Grid>
             </Border>
 
-            <TextBlock Text="接口与快捷键" Style="{StaticResource PaneTitle}" FontSize="14.5" Margin="2,12,0,7" />
+            <TextBlock Text="接口与快捷键" Style="{StaticResource PaneTitle}" FontSize="{DynamicResource FontSize14_5}" Margin="2,12,0,7" />
             <Border Style="{StaticResource Card}" Padding="12,10" Margin="0,0,0,6">
                 <StackPanel>
                     <Grid Margin="0,0,0,6">
                         <TextBlock Text="命名管道" Style="{StaticResource Caption}" />
-                        <TextBlock Text="{Binding PipeNameText}" FontSize="11" HorizontalAlignment="Right"
+                        <TextBlock Text="{Binding PipeNameText}" FontSize="{DynamicResource FontSize11}" HorizontalAlignment="Right"
                                    FontFamily="Cascadia Mono, Consolas" Foreground="{StaticResource TextSecondaryBrush}" />
                     </Grid>
                     <Grid Margin="0,0,0,5">
                         <TextBlock Text="全局快捷键" Style="{StaticResource Caption}" />
-                        <TextBlock Text="Ctrl + Alt + I" FontSize="11" HorizontalAlignment="Right"
+                        <TextBlock Text="Ctrl + Alt + I" FontSize="{DynamicResource FontSize11}" HorizontalAlignment="Right"
                                    Foreground="{StaticResource TextSecondaryBrush}" />
                     </Grid>
-                    <TextBlock Text="WinIsland.exe --notify &quot;标题&quot; &quot;内容&quot;" FontSize="10.5"
+                    <TextBlock Text="WinIsland.exe --notify &quot;标题&quot; &quot;内容&quot;" FontSize="{DynamicResource FontSize10_5}"
                                FontFamily="Cascadia Mono, Consolas" Foreground="{StaticResource TextTertiaryBrush}"
                                Margin="0,2,0,2" />
-                    <TextBlock Text="WinIsland.exe --timer 5 &quot;泡茶&quot;" FontSize="10.5"
+                    <TextBlock Text="WinIsland.exe --timer 5 &quot;泡茶&quot;" FontSize="{DynamicResource FontSize10_5}"
                                FontFamily="Cascadia Mono, Consolas" Foreground="{StaticResource TextTertiaryBrush}" />
                 </StackPanel>
             </Border>
@@ -187,7 +187,7 @@
                         Click="OpenData_Click" />
             </StackPanel>
 
-            <TextBlock Text="更新" Style="{StaticResource PaneTitle}" FontSize="14.5" Margin="2,16,0,7" />
+            <TextBlock Text="更新" Style="{StaticResource PaneTitle}" FontSize="{DynamicResource FontSize14_5}" Margin="2,16,0,7" />
 
             <Border x:Name="UpdateCard" Style="{StaticResource Card}" Padding="12,10" Margin="0,0,0,6">
                 <Grid>
@@ -196,10 +196,10 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="UpdateTitle" Text="版本更新" FontSize="13" />
+                        <TextBlock x:Name="UpdateTitle" Text="版本更新" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock x:Name="UpdateStatus" Style="{StaticResource Caption}" Margin="0,2,0,0"
                                    TextWrapping="Wrap" HorizontalAlignment="Left" />
-                        <TextBlock x:Name="UpdatePageLink" Text="打开发布页" FontSize="11.5" Margin="0,4,0,0"
+                        <TextBlock x:Name="UpdatePageLink" Text="打开发布页" FontSize="{DynamicResource FontSize11_5}" Margin="0,4,0,0"
                                    Foreground="{StaticResource AccentBrush}" Cursor="Hand"
                                    MouseLeftButtonUp="UpdatePage_Click" />
                         <ProgressBar x:Name="UpdateBar" Style="{StaticResource HudProgress}" Height="2.5"
@@ -214,7 +214,7 @@
             <Border Style="{StaticResource Card}" Padding="12,9" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="自动检查更新" FontSize="13" />
+                        <TextBlock Text="自动检查更新" FontSize="{DynamicResource FontSize13}" />
                         <TextBlock Text="启动时和每 6 小时检查一次 GitHub Releases" Style="{StaticResource Caption}"
                                    Margin="0,2,0,0" />
                     </StackPanel>
@@ -223,11 +223,11 @@
                 </Grid>
             </Border>
 
-            <TextBlock Text="关于" Style="{StaticResource PaneTitle}" FontSize="14.5" Margin="2,16,0,7" />
+            <TextBlock Text="关于" Style="{StaticResource PaneTitle}" FontSize="{DynamicResource FontSize14_5}" Margin="2,16,0,7" />
             <Border Style="{StaticResource Card}" Padding="12,10" Margin="0,0,0,6">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="WinIsland" FontSize="13.5" FontWeight="SemiBold" />
+                        <TextBlock Text="WinIsland" FontSize="{DynamicResource FontSize13_5}" FontWeight="SemiBold" />
                         <TextBlock Text="为 Windows 打造的灵动岛" Style="{StaticResource Caption}" Margin="0,2,0,0" />
                     </StackPanel>
                     <TextBlock Text="{Binding VersionText}" Style="{StaticResource Caption}"
@@ -236,7 +236,7 @@
             </Border>
 
             <Button Content="退出 WinIsland" Style="{StaticResource GhostButton}" Foreground="{StaticResource RedBrush}"
-                    BorderBrush="#33FF453A" Margin="0,4,0,6" HorizontalAlignment="Left" Click="Exit_Click" />
+                    BorderBrush="#33FF765F" Margin="0,4,0,6" HorizontalAlignment="Left" Click="Exit_Click" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

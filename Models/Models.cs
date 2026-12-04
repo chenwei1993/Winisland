@@ -391,6 +391,7 @@ public sealed class IslandCommand
     public double Seconds { get; init; } = 5;
     public double Progress { get; init; }
     public IReadOnlyList<string> Files { get; init; } = Array.Empty<string>();
+    public int? Pane { get; init; }
 
     // Usage push (action = "usage")
     public string Provider { get; init; } = string.Empty;
@@ -459,6 +460,7 @@ public sealed class IslandCommand
                     Seconds = ReadNumber(root, "seconds") ?? 5,
                     Progress = Math.Clamp(progress, 0, 1),
                     Files = ReadStringArray(root, "files"),
+                    Pane = ReadNumber(root, "pane") is { } pane ? (int)pane : null,
                     Provider = ReadString(root, "provider") ?? string.Empty,
                     ProviderName = ReadString(root, "providerName") ?? ReadString(root, "name") ?? string.Empty,
                     Label = ReadString(root, "label") ?? "用量",

@@ -40,6 +40,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool _canSeek;
 
     private double _volumePercent;
+    private double _audioPeak;
+    private float[] _audioSpectrum = Array.Empty<float>();
     private bool _isMuted;
     private string _muteGlyph = "\uE767";
     private string _outputDeviceName = "播放设备";
@@ -92,6 +94,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
         _s.Media.Updated += ApplyMedia;
         _s.Audio.Changed += (_, _) => ApplyAudio();
+        _s.Audio.PeakChanged += ApplyAudioPeak;
+        _s.AudioSpectrum.SpectrumChanged += ApplyAudioSpectrum;
         _s.Audio.DevicesChanged += RefreshOutputDevices;
         _s.Buds.PropertyChanged += (_, _) => OnPropertyChanged(nameof(HasIdleStatus));
         _s.Brightness.Changed += _ => ApplyBrightness();
@@ -296,6 +300,18 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         private set => Set(ref _volumePercent, value);
     }
 
+    public double AudioPeak
+    {
+        get => _audioPeak;
+        private set => Set(ref _audioPeak, value);
+    }
+
+    public float[] AudioSpectrum
+    {
+        get => _audioSpectrum;
+        private set => Set(ref _audioSpectrum, value);
+    }
+
     public bool IsMuted
     {
         get => _isMuted;
@@ -313,6 +329,16 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         VolumePercent = Math.Round(_s.Audio.Volume * 100d, 1);
         IsMuted = _s.Audio.IsMuted;
         MuteGlyph = _s.Audio.IsMuted ? "\uE74F" : "\uE767";
+    }
+
+    private void ApplyAudioPeak(float peak)
+    {
+        AudioPeak = double.IsFinite(peak) ? Math.Clamp(peak, 0f, 1f) : 0;
+    }
+
+    private void ApplyAudioSpectrum(float[] spectrum)
+    {
+        AudioSpectrum = spectrum ?? Array.Empty<float>();
     }
 
     public ObservableCollection<AudioOutputDevice> OutputDevices { get; } = new();
@@ -1290,6 +1316,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         _clockTimer.Stop();
         _positionTimer.Stop();
         _s.Media.Updated -= ApplyMedia;
+        _s.Audio.PeakChanged -= ApplyAudioPeak;
+        _s.AudioSpectrum.SpectrumChanged -= ApplyAudioSpectrum;
         _s.Power.Updated -= ApplyPower;
         _s.Monitor.Updated -= ApplyMonitor;
         _s.Sensors.Changed -= ApplySensors;

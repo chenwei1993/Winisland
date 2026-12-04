@@ -4,7 +4,7 @@ using System.Windows.Data;
 
 namespace WinIsland.Converters;
 
-/// <summary>null → Visible (or Collapsed when <see cref="Invert"/> is set).</summary>
+/// <summary>null → Collapsed (or Visible when <see cref="Invert"/> is set).</summary>
 public sealed class NullToVisibilityConverter : IValueConverter
 {
     public bool Invert { get; set; }

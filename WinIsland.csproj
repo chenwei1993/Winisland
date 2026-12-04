@@ -11,7 +11,7 @@
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <AssemblyName>WinIsland</AssemblyName>
         <RootNamespace>WinIsland</RootNamespace>
-        <Version>1.4.1</Version>
+        <Version>1.5.0</Version>
         <Authors>WinIsland</Authors>
         <Product>WinIsland</Product>
         <Description>为 Windows 打造的灵动岛。</Description>
@@ -42,6 +42,9 @@
         <Page Remove="Vendor\**\*.xaml" />
         <ApplicationDefinition Remove="Vendor\**\*.xaml" />
         <None Remove="Vendor\**\*" />
+    </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="NAudio" Version="2.2.1" />
     </ItemGroup>
 
 </Project>

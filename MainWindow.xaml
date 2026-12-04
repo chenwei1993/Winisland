@@ -17,7 +17,7 @@
         WindowStartupLocation="Manual"
         AllowDrop="True"
         FontFamily="{StaticResource UiFont}"
-        FontSize="13.5"
+        FontSize="{DynamicResource FontSize13_5}"
         Foreground="{StaticResource TextPrimaryBrush}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
@@ -31,7 +31,7 @@
 
     <Grid Background="Transparent">
         <Border x:Name="IslandBorder" Width="372" Height="52" HorizontalAlignment="Center"
-                VerticalAlignment="Top" Background="#FF0A0A0C" BorderThickness="1" CornerRadius="23"
+                VerticalAlignment="Top" Background="{StaticResource IslandSurfaceBrush}" BorderThickness="1" CornerRadius="23"
                 ClipToBounds="True"
                 MouseLeftButtonUp="Island_MouseLeftButtonUp"
                 MouseRightButtonUp="Island_MouseRightButtonUp"
@@ -52,29 +52,33 @@
                       VerticalAlignment="Top" Cursor="Hand" IsHitTestVisible="True">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
                                 VerticalAlignment="Center" Margin="16,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding TimeText}" FontSize="17" FontWeight="SemiBold"
-                                       VerticalAlignment="Center" />
-                            <Ellipse Width="3" Height="3" Fill="{StaticResource TextTertiaryBrush}"
-                                     Margin="8,0" VerticalAlignment="Center" />
-                            <TextBlock Text="{Binding DateText}" FontSize="12.5"
-                                       Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                        </StackPanel>
+                        <Border Background="{StaticResource SurfaceMutedBrush}" CornerRadius="12"
+                                BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                                Padding="11,4" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TimeText}" FontSize="{DynamicResource FontSize17}" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" />
+                                <Ellipse Width="3" Height="3" Fill="{StaticResource AccentBrush}"
+                                         Margin="8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding DateText}" FontSize="{DynamicResource FontSize12}"
+                                           Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0,0,0"
                                     Visibility="{Binding HasIdleStatus, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="&#xE720;" FontFamily="{StaticResource IconFont}" FontSize="13.5"
+                            <TextBlock Text="&#xE720;" FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize13_5}"
                                        Foreground="{StaticResource RedBrush}" VerticalAlignment="Center" Margin="0,0,5,0"
                                        ToolTip="麦克风正在使用"
                                        Visibility="{Binding MicInUse, Converter={StaticResource BoolToVis}}" />
-                            <TextBlock Text="&#xE722;" FontFamily="{StaticResource IconFont}" FontSize="13.5"
+                            <TextBlock Text="&#xE722;" FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize13_5}"
                                        Foreground="{StaticResource GreenBrush}" VerticalAlignment="Center" Margin="0,0,5,0"
                                        ToolTip="摄像头正在使用"
                                        Visibility="{Binding CameraInUse, Converter={StaticResource BoolToVis}}" />
-                            <Border Background="#1F6C8CFF" CornerRadius="3" Padding="3,1" Margin="0,0,6,0"
+                            <Border Background="#1F2BE0A0" CornerRadius="4" Padding="3,1" Margin="0,0,6,0"
                                     VerticalAlignment="Center"
                                     Visibility="{Binding CapsLockOn, Converter={StaticResource BoolToVis}}">
-                                <TextBlock Text="A" FontSize="10" FontWeight="Bold"
+                                <TextBlock Text="A" FontSize="{DynamicResource FontSize10}" FontWeight="Bold"
                                            Foreground="{StaticResource AccentBrush}" />
                             </Border>
 
@@ -98,16 +102,16 @@
                                         </Border>
                                     </Grid>
                                 </Border>
-                                <TextBlock Text="{Binding BatteryPercent, StringFormat={}{0}%}" FontSize="12.5"
+                                <TextBlock Text="{Binding BatteryPercent, StringFormat={}{0}%}" FontSize="{DynamicResource FontSize12_5}"
                                            Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0"
                                         ToolTip="{Binding Buds.DetailText}"
                                         Visibility="{Binding Buds.HasBattery, Converter={StaticResource BoolToVis}}">
-                                <TextBlock Text="&#xE7F6;" FontFamily="{StaticResource IconFont}" FontSize="13.5"
+                                <TextBlock Text="&#xE7F6;" FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize13_5}"
                                            Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding Buds.CompactText}" FontSize="12.5"
+                                <TextBlock Text="{Binding Buds.CompactText}" FontSize="{DynamicResource FontSize12_5}"
                                            Foreground="{StaticResource TextSecondaryBrush}"
                                            VerticalAlignment="Center" Margin="4,0,0,0" />
                             </StackPanel>
@@ -119,19 +123,19 @@
                                 Visibility="{Binding Usage.HasChip, Converter={StaticResource BoolToVis}}">
                             <Border.Style>
                                 <Style TargetType="{x:Type Border}">
-                                    <Setter Property="Background" Value="#1F6C8CFF" />
+                                    <Setter Property="Background" Value="#1F7BB9FF" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding Usage.ChipLevel}" Value="1">
-                                            <Setter Property="Background" Value="#26FF9F0A" />
+                                            <Setter Property="Background" Value="#26F6B26B" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Usage.ChipLevel}" Value="2">
-                                            <Setter Property="Background" Value="#26FF453A" />
+                                            <Setter Property="Background" Value="#26FF765F" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Usage.ChipGlyph}" FontSize="12.5" VerticalAlignment="Center"
+                                <TextBlock Text="{Binding Usage.ChipGlyph}" FontSize="{DynamicResource FontSize12_5}" VerticalAlignment="Center"
                                            Margin="0,0,4,0">
                                     <TextBlock.Style>
                                         <Style TargetType="{x:Type TextBlock}">
@@ -147,7 +151,7 @@
                                         </Style>
                                     </TextBlock.Style>
                                 </TextBlock>
-                                <TextBlock Text="{Binding Usage.ChipText}" FontSize="12"
+                                <TextBlock Text="{Binding Usage.ChipText}" FontSize="{DynamicResource FontSize12}"
                                            Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Border>
@@ -180,7 +184,7 @@
                             </Grid.RenderTransform>
                             <Border x:Name="CompactArtTile" CornerRadius="11" Background="{StaticResource IconTileBrush}">
                                 <TextBlock x:Name="CompactGlyph" Text="&#xE768;"
-                                           FontFamily="{StaticResource IconFont}" FontSize="19"
+                                           FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize19}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"
                                            RenderTransformOrigin="0.5,0.5">
                                     <TextBlock.RenderTransform>
@@ -203,9 +207,9 @@
                         </Grid>
 
                         <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
-                            <TextBlock x:Name="CompactTitle" FontSize="15.5" FontWeight="SemiBold"
+                            <TextBlock x:Name="CompactTitle" FontSize="{DynamicResource FontSize15_5}" FontWeight="SemiBold"
                                        TextTrimming="CharacterEllipsis" />
-                            <TextBlock x:Name="CompactSubtitle" FontSize="12.5"
+                            <TextBlock x:Name="CompactSubtitle" FontSize="{DynamicResource FontSize12_5}"
                                        Foreground="{StaticResource TextSecondaryBrush}"
                                        TextTrimming="CharacterEllipsis" Margin="0,1,0,0" />
                         </StackPanel>
@@ -214,9 +218,9 @@
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0"
                                         ToolTip="{Binding Buds.DetailText}"
                                         Visibility="{Binding Buds.HasBattery, Converter={StaticResource BoolToVis}}">
-                                <TextBlock Text="&#xE7F6;" FontFamily="{StaticResource IconFont}" FontSize="12.5"
+                                <TextBlock Text="&#xE7F6;" FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize12_5}"
                                            Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding Buds.CompactText}" FontSize="12"
+                                <TextBlock Text="{Binding Buds.CompactText}" FontSize="{DynamicResource FontSize12}"
                                            Foreground="{StaticResource TextSecondaryBrush}"
                                            VerticalAlignment="Center" Margin="3,0,0,0" />
                             </StackPanel>
@@ -269,11 +273,11 @@
                                 </Grid.Triggers>
                             </Grid>
                             <Button x:Name="CompactDismissButton" Style="{StaticResource GhostButton}"
-                                    Content="关闭提醒" FontSize="12.5" Padding="12,4" Height="30"
+                                    Content="关闭提醒" FontSize="{DynamicResource FontSize12_5}" Padding="12,4" Height="30"
                                     Margin="0,0,6,0" Visibility="Collapsed"
                                     Click="CompactDismiss_Click" />
                             <Button x:Name="CompactPlayButton" Style="{StaticResource IconButton}"
-                                    Width="34" Height="34" FontSize="20" Visibility="Collapsed"
+                                    Width="34" Height="34" FontSize="{DynamicResource FontSize20}" Visibility="Collapsed"
                                     Click="CompactPlay_Click" />
                         </StackPanel>
                     </Grid>
@@ -300,135 +304,49 @@
                 <!-- ── Drop zone ─────────────────────────────────────────── -->
                 <Grid x:Name="DropFace" Width="480" Height="140" HorizontalAlignment="Center"
                       VerticalAlignment="Top" Visibility="Collapsed" Opacity="0" IsHitTestVisible="False">
-                    <Rectangle Margin="10" Stroke="#666C8CFF" StrokeThickness="1.4" StrokeDashArray="4 4"
+                    <Rectangle Margin="10" Stroke="#662BE0A0" StrokeThickness="1.4" StrokeDashArray="4 4"
                                RadiusX="22" RadiusY="22" />
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                        <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" FontSize="31.5"
+                        <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" FontSize="{DynamicResource FontSize31_5}"
                                    Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
-                        <TextBlock Text="松手，放到文件架上" FontSize="15" FontWeight="SemiBold"
+                        <TextBlock Text="松手，放到文件架上" FontSize="{DynamicResource FontSize15}" FontWeight="SemiBold"
                                    HorizontalAlignment="Center" Margin="0,8,0,0" />
-                        <TextBlock Text="支持任意文件与文件夹" FontSize="11"
+                        <TextBlock Text="支持任意文件与文件夹" FontSize="{DynamicResource FontSize11}"
                                    Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Center"
                                    Margin="0,2,0,0" />
                     </StackPanel>
                 </Grid>
 
                 <!-- ── Expanded panel ────────────────────────────────────── -->
-                <Grid x:Name="ExpandedFace" Width="680" Height="590" HorizontalAlignment="Center"
+                <Grid x:Name="ExpandedFace" Width="760" Height="440" HorizontalAlignment="Center"
                       VerticalAlignment="Top" Visibility="Collapsed" Opacity="0" IsHitTestVisible="False">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="62" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
+                    <Grid x:Name="PaneHost" />
 
-                    <Grid Margin="22,0,16,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="7" Height="7" CornerRadius="4" Background="{StaticResource AccentBrush}"
-                                    Margin="0,0,8,0" />
-                            <TextBlock Text="WINISLAND" FontSize="10" FontWeight="Bold"
-                                       Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="&#xE720;" FontFamily="{StaticResource IconFont}" FontSize="12.5"
-                                       Foreground="{StaticResource OrangeBrush}" VerticalAlignment="Center"
-                                       Margin="12,0,0,0" ToolTip="麦克风正在使用"
-                                       Visibility="{Binding MicInUse, Converter={StaticResource BoolToVis}}" />
-                            <TextBlock Text="&#xE722;" FontFamily="{StaticResource IconFont}" FontSize="12.5"
-                                       Foreground="{StaticResource GreenBrush}" VerticalAlignment="Center"
-                                       Margin="7,0,0,0" ToolTip="摄像头正在使用"
-                                       Visibility="{Binding CameraInUse, Converter={StaticResource BoolToVis}}" />
-                        </StackPanel>
-
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding TimeText}" FontSize="13" FontWeight="SemiBold"
-                                       VerticalAlignment="Center" />
-                            <TextBlock Text="{Binding DateText}" FontSize="10.5"
+                    <Border x:Name="PageChrome" Height="38" Margin="14,10,14,0" VerticalAlignment="Top"
+                            Background="#E60C1210" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                            CornerRadius="13" Visibility="Collapsed" Panel.ZIndex="20">
+                        <Grid Margin="6,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="PaneBackButton" Style="{StaticResource IconButton}" Content="&#xE72B;"
+                                    Width="28" Height="28" Click="PaneBack_Click" ToolTip="返回" />
+                            <TextBlock x:Name="PaneTitleText" Grid.Column="1" FontSize="{DynamicResource FontSize12_5}" FontWeight="SemiBold"
+                                       VerticalAlignment="Center" Margin="8,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="WINISLAND" FontSize="{DynamicResource FontSize8}" FontWeight="Bold"
                                        Foreground="{StaticResource TextTertiaryBrush}" VerticalAlignment="Center"
-                                       Margin="7,0,10,0" />
-                            <Button Style="{StaticResource IconButton}" Content="&#xE713;" FontSize="15.5"
-                                    Click="Settings_Click" ToolTip="设置" />
-                            <Button Style="{StaticResource IconButton}" Content="&#xE70E;" FontSize="13.5"
-                                    Click="Collapse_Click" ToolTip="收起" />
-                        </StackPanel>
-                    </Grid>
+                                       Margin="0,0,8,0" />
+                        </Grid>
+                    </Border>
 
-                    <Grid Grid.Row="1" Margin="16,0,16,16">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="136" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <ListBox x:Name="Nav" Style="{StaticResource NavList}" SelectionChanged="Nav_SelectionChanged">
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE768;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="正在播放" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE823;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="计时器" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE787;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="日历" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE770;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="系统" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE9D2;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="用量" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE8C8;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="剪贴板" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE8B7;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="文件架" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Text="&#xEA8F;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Grid.Column="1" Text="通知" Style="{StaticResource NavLabel}" />
-                                    <Border Grid.Column="2" Background="{StaticResource AccentBrush}" CornerRadius="7"
-                                            Height="14" MinWidth="14" Padding="4,0" VerticalAlignment="Center"
-                                            Visibility="{Binding UnreadVisibility}">
-                                        <TextBlock Text="{Binding UnreadCount}" FontSize="9.5" FontWeight="Bold"
-                                                   Foreground="#0A0A0C" HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </Border>
-                                </Grid>
-                            </ListBoxItem>
-                            <ListBoxItem Style="{StaticResource NavItem}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE713;" Style="{StaticResource NavIcon}" />
-                                    <TextBlock Text="设置" Style="{StaticResource NavLabel}" />
-                                </StackPanel>
-                            </ListBoxItem>
-                        </ListBox>
-
-                        <Grid x:Name="PaneHost" Grid.Column="1" Margin="14,0,0,0" />
-                    </Grid>
+                    <!-- Hidden selection source; navigation is exposed through the More Controls screen. -->
+                    <ListBox x:Name="Nav" Visibility="Collapsed" SelectionChanged="Nav_SelectionChanged">
+                        <ListBoxItem /><ListBoxItem /><ListBoxItem /><ListBoxItem /><ListBoxItem />
+                        <ListBoxItem /><ListBoxItem /><ListBoxItem /><ListBoxItem /><ListBoxItem /><ListBoxItem />
+                    </ListBox>
                 </Grid>
-
                 <!-- Reminder attention glow, drawn above every face. -->
                 <Border x:Name="ReminderGlow" CornerRadius="22.5" Margin="1.5" BorderThickness="1.6"
                         BorderBrush="{StaticResource OrangeBrush}" Opacity="0" IsHitTestVisible="False" />

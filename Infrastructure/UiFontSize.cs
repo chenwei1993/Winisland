@@ -1,43 +1,28 @@
-using System.Runtime.CompilerServices;
+using System.Globalization;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Documents;
-using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace WinIsland.Infrastructure;
 
 /// <summary>
-/// Applies a user-selectable font scale to every text element, including ones
-/// created later by data templates and dynamically loaded panes. Only the font
-/// size is scaled; paddings and container sizes stay as designed.
+/// Applies one global font scale through the shared FontSize resources in
+/// Theme.xaml. Every XAML font reference is dynamic, so switching modes updates
+/// all pages exactly once, including templates and pages created later.
 /// </summary>
 public static class UiFontSize
 {
-    private sealed class Baseline
-    {
-        public double Value { get; init; }
-    }
+    private static readonly double[] BaseSizes =
+    [
+        7.5, 7.8, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5,
+        12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 17,
+        18, 19, 20, 21, 23, 24, 27, 28, 29, 31.5,
+        32, 33.5, 34, 46, 54, 58
+    ];
 
-    private static readonly ConditionalWeakTable<DependencyObject, Baseline> Baselines = new();
-    private static DispatcherTimer? _timer;
     private static double _scale = 1.0;
 
     public static void Initialize()
     {
-        if (_timer is not null)
-        {
-            return;
-        }
-
-        // Data templates and pane switches create text elements after the first
-        // layout; a light sweep keeps them in sync without hooking every item.
-        _timer = new DispatcherTimer(DispatcherPriority.Background)
-        {
-            Interval = TimeSpan.FromMilliseconds(500)
-        };
-        _timer.Tick += (_, _) => ApplyAll();
-        _timer.Start();
+        ApplyAll();
     }
 
     public static void ApplyMode(int mode)
@@ -54,57 +39,18 @@ public static class UiFontSize
 
     public static void ApplyAll()
     {
-        if (Application.Current is null)
+        var resources = Application.Current?.Resources;
+        if (resources is null)
         {
             return;
         }
 
-        foreach (Window window in Application.Current.Windows)
+        foreach (var baseSize in BaseSizes)
         {
-            Walk(window);
+            resources[Key(baseSize)] = baseSize * _scale;
         }
     }
 
-    private static void Apply(FrameworkElement element)
-    {
-        if (element is not (TextBlock or Control))
-        {
-            return;
-        }
-
-        // Let children inherit the scaled size from their parent instead of
-        // scaling the same value again.
-        var source = DependencyPropertyHelper.GetValueSource(element, TextElement.FontSizeProperty);
-        if (source.BaseValueSource == BaseValueSource.Inherited)
-        {
-            return;
-        }
-
-        if (!Baselines.TryGetValue(element, out var baseline))
-        {
-            baseline = new Baseline { Value = (double)element.GetValue(TextElement.FontSizeProperty) };
-            Baselines.Add(element, baseline);
-        }
-
-        var target = baseline.Value * _scale;
-        var current = (double)element.GetValue(TextElement.FontSizeProperty);
-        if (Math.Abs(current - target) > 0.001)
-        {
-            element.SetValue(TextElement.FontSizeProperty, target);
-        }
-    }
-
-    private static void Walk(DependencyObject node)
-    {
-        if (node is FrameworkElement element)
-        {
-            Apply(element);
-        }
-
-        var count = VisualTreeHelper.GetChildrenCount(node);
-        for (var i = 0; i < count; i++)
-        {
-            Walk(VisualTreeHelper.GetChild(node, i));
-        }
-    }
+    private static string Key(double value) =>
+        "FontSize" + value.ToString("0.#####", CultureInfo.InvariantCulture).Replace('.', '_');
 }
