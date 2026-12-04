@@ -53,30 +53,40 @@
 
     // ── Screenshot tabs ───────────────────────────────────────────────
     const shots = {
-        earbuds: {
-            src: "assets/shot-earbuds.png",
-            alt: "WinIsland 的蓝牙耳机控制面板",
-            caption: "电量、降噪、EQ、空间音频与查找耳机，都在这一页。"
+        overview: {
+            src: "assets/v150-overview.png",
+            alt: "WinIsland 1.5 总览页面",
+            caption: "媒体封面、真实音频频谱、播放控制、耳机电量与快捷入口，一页掌握。"
+        },
+        nowplaying: {
+            src: "assets/v150-nowplaying.png",
+            alt: "WinIsland 1.5 正在播放页面",
+            caption: "大封面、歌曲信息、进度、播放控制、音量与实时音频频谱。"
         },
         system: {
-            src: "assets/shot-system.png",
+            src: "assets/v150-system.png",
             alt: "WinIsland 的系统状态、音量和耳机控制面板",
             caption: "CPU、内存、网络、音量、亮度与耳机控制，一页看完。"
         },
         usage: {
-            src: "assets/shot-usage.png",
+            src: "assets/v150-usage.png",
             alt: "WinIsland 的 AI 用量面板",
             caption: "按平台顺序展示额度，接近上限时自动提醒。"
         },
         calendar: {
-            src: "assets/shot-calendar.png",
+            src: "assets/v150-calendar.png",
             alt: "WinIsland 的日历面板",
             caption: "月视图、今日高亮，以及实时时钟与周数。"
         },
         settings: {
-            src: "assets/shot-settings.png",
+            src: "assets/v150-settings.png",
             alt: "WinIsland 的设置面板",
-            caption: "字体大小、窗口避让、开机自启与剪贴板开关。"
+            caption: "小 / 中 / 大字号全局同步，以及窗口避让、开机自启与剪贴板开关。"
+        },
+        launcher: {
+            src: "assets/v150-launcher.png",
+            alt: "WinIsland 的功能启动器",
+            caption: "九个核心入口集中在一页，快速进入播放、计时、系统、用量、剪贴板与设置。"
         },
         ai: {
             src: "assets/shot-ai.png",

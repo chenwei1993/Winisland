@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?style=flat-square" alt="支持 Windows 10 和 Windows 11">
 </p>
 
-一款为 Windows 10/11 打造的「灵动岛」（Dynamic Island / 顶部刘海）桌面小组件：悬浮在屏幕顶部中央，把蓝牙耳机控制、媒体、计时器、系统状态、剪贴板、文件与通知都收进一颗黑色药丸里。
+一款为 Windows 10/11 打造的「灵动岛」（Dynamic Island / 顶部刘海）桌面小组件：悬浮在屏幕顶部中央，把蓝牙耳机控制、媒体、计时器、系统状态、剪贴板、文件与通知都收进一颗黑色药丸里。1.5.0 带来全新的 760 × 440 总览界面、跟随歌曲真实跳动的音频频谱，以及全页面统一的小 / 中 / 大字号。
 
 **WinIsland 能让 Windows 像手机一样管理蓝牙耳机**：OPPO / OnePlus / realme、华为、荣耀、小米 / Redmi、vivo / iQOO、索尼、漫步者、森海塞尔、三星、Google、Bose、Nothing、水月雨、AKG、EarFun 共 15 个品牌协议、300+ 型号，支持左右耳与充电盒电量、降噪 / 通透 / 自适应、EQ、空间音频、游戏模式、双设备、佩戴检测、查找耳机与贴合度检测。
 
@@ -17,11 +17,11 @@
 
 > 关键词 / Keywords：Windows 蓝牙耳机控制、Windows 耳机降噪、电脑控制蓝牙耳机、OPPO 耳机电脑、小米耳机电脑、漫步者耳机电脑、蓝牙耳机电量、耳机 EQ、空间音频、Windows 灵动岛、Windows 11 刘海、Dynamic Island for Windows、WPF 桌面组件、AI 用量监控、DeepSeek 余额、剪贴板管理、系统监控。Bluetooth earbuds control on Windows, earbuds ANC on PC, Windows desktop widget, AI usage monitor.
 
-![WinIsland 灵动岛主界面](image.png)
-![WinIsland Windows 灵动岛预览](docs/preview.png)
+![WinIsland 1.5 灵动岛主界面](docs/assets/v150-overview.png)
+![WinIsland 1.5 功能启动器](docs/assets/v150-launcher.png)
 
 <p align="center">
-  <img src="docs/assets/shot-earbuds.png" alt="WinIsland 在 Windows 上控制蓝牙耳机：OPPO Enco Air4 电量、EQ、空间音效、游戏模式与查找耳机" width="620" />
+  <img src="docs/assets/v150-nowplaying.png" alt="WinIsland 1.5 正在播放页面：封面、歌曲信息、进度、播放控制与音量" width="620" />
 </p>
 
 <p align="center"><img src="docs/compact.png" alt="WinIsland 紧凑形态：媒体播放与电量" /></p>
@@ -47,7 +47,7 @@
 
 - 时间、日期、电量与充电状态
 - 麦克风 / 摄像头使用指示、大写锁定指示
-- 正在播放的媒体：标题、歌手、封面、进度、播放/暂停、上一首/下一首、音量
+- 正在播放的媒体：标题、歌手、封面、进度、播放/暂停、上一首/下一首、音量，以及由系统真实输出音频驱动的 40 段实时频谱
 - 打开新应用时显示应用图标、名称与窗口标题；切换已运行应用默认不提醒，可在设置中开启
 - 镜像 Windows 通知中心：微信、邮件、安全中心等应用消息，带应用图标与正文
 - 窗口避让：平时保持显示，岛下方有应用窗口时自动收成顶部细线，回到桌面再展开，默认开启（与贴边自动隐藏二选一）
@@ -58,7 +58,7 @@
 - 系统页可直接切换扬声器 / 耳机 / HDMI 等播放设备，默认设备变化时自动刷新
 - 多品牌蓝牙耳机：见上方「蓝牙耳机」一节；系统页里显示连接状态、电量、降噪、EQ、空间音效与型号支持的开关
 - AI 用量上岛：按平台顺序显示第一个有数据的平台；DeepSeek 余额 / 今日消耗、OpenCode Go 的 5 小时 / 每周 / 每月额度、OpenDesign 的 5 小时 / 每周额度与钱包；阈值提醒，可常驻小徽标
-- 字体大小：设置里可选小 / 中 / 大，岛上与展开面板即时生效
+- 字体大小：设置里可选小 / 中 / 大，通过全局动态字号资源同步应用到全部页面，不会因模板或页面切换而重复缩放
 - 自动更新：启动时和每 6 小时检查 GitHub Releases，发现新版本会提示，设置里可一键下载并重启安装；国内网络会自动测速并选择最快的加速镜像，支持断点续传，下载后校验文件版本
 - AI 用量配置窗口：按平台单独管理 Key、启用开关和告警阈值，可调整平台显示顺序与刷新间隔；OpenDesign 支持 Control Key 或浏览器 Cookie，并可填写工作区 ID；用量页只显示已启用的平台，新增平台只需加一行配置
 - 复制文本 / 图片 / 文件时的剪贴板提示
@@ -231,10 +231,10 @@ App.xaml(.cs)            启动、单实例、托盘、命令行
 MainWindow.xaml(.cs)     岛的形态、动画、交互与面板切换
 MainViewModel.cs         绑定用的聚合状态
 Services/                媒体、音量、亮度、电源、系统监控、剪贴板、计时、文件架、通知管道、AI 用量
-Panes/                   展开面板的 9 个页面
+Panes/                   展开面板的 11 个页面
 UsageSettingsWindow      独立的 AI 用量配置窗口（按平台一行）
-Controls/                RingProgress / Sparkline 自绘控件
-Interop/                 Win32、Core Audio、DDC/CI、全局鼠标钩子
+Controls/                RingProgress / Sparkline / AudioWaveform 自绘控件
+Interop/                 Win32、Core Audio 音量与峰值、DDC/CI、全局鼠标钩子
 Vendor/EncoDeck.*        多品牌耳机协议、蓝牙传输与设备状态引擎（GPL-3.0）
 Themes/Theme.xaml        配色、字体、按钮 / 滑杆 / 开关 / 滚动条样式
 samples/                 PowerShell 通知示例
